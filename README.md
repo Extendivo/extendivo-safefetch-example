@@ -1,94 +1,75 @@
 # Extendivo SafeFetch x402 Example
 
-Minimal Node.js example for calling the Extendivo SafeFetch API with automatic x402 payment.
-
-SafeFetch lets AI agents fetch public web pages without directly trusting arbitrary web content.
-
-## Features
-
-- SSRF-safe HTTP/HTTPS fetching
-- DNS resolution and IP validation
-- Redirect revalidation
-- Clean text extraction
-- Metadata and link extraction
-- Local prompt-injection risk signals
-- Optional semantic prompt-injection detection
-- x402 pay-per-request
-- No API key
-- No subscription
+Node.js integration example for SafeFetch and SafeFetch Secure with validated and explicitly authorized x402 payments.
 
 ## Endpoints
 
-### SafeFetch
+| API | Endpoint | Price (USDC) |
+|---|---|---:|
+| SafeFetch | /v1/safe-fetch | $0.005 |
+| SafeFetch Secure | /v1/safe-fetch-secure | $0.015 |
 
-`POST https://api.extendivo.com/v1/safe-fetch`
+Base URL: https://api.extendivo.com
 
-Price: **$0.005 USDC per request**
+## Features
 
-### SafeFetch Secure
-
-`POST https://api.extendivo.com/v1/safe-fetch-secure`
-
-Price: **$0.015 USDC per request**
-
-The secure endpoint adds semantic prompt-injection detection and combined risk scoring.
-
-Payments use **x402 V2 with USDC on Base mainnet**.
-
-## Requirements
-
-- Node.js
-- A Base-compatible wallet
-- USDC on Base for x402 payments
+- Secure web content retrieval
+- SSRF protection and redirect revalidation
+- Text, metadata and link extraction
+- Prompt-injection risk signals
+- x402 v2 payments using USDC on Base
+- Explicit price and recipient verification
+- No API key or subscription
 
 ## Install
 
-```bash
-npm install
-```
+    npm ci
 
-## Configure
+## Unpaid preflight
 
-Copy the example environment file:
+    node index.mjs safe-fetch
+    node index.mjs safe-fetch-secure
 
-```bash
-cp .env.example .env
-```
+No wallet or private key is required for preflight.
 
-Then add your wallet private key:
+## Configure paid requests
 
-```text
-PRIVATE_KEY=0xYOUR_PRIVATE_KEY_HERE
-```
+    cp .env.example .env
 
-Never commit your `.env` file or private key.
+Set your wallet private key locally:
 
-## Run
+    PRIVATE_KEY=0xYOUR_PRIVATE_KEY_HERE
 
-```bash
-node index.mjs
-```
+Never commit your private key or .env file.
+Use a dedicated wallet with limited funds.
 
-The example automatically handles the x402 payment flow and calls:
+## Execute paid requests
 
-`https://api.extendivo.com/v1/safe-fetch`
+    node index.mjs safe-fetch --pay 0.005
+    node index.mjs safe-fetch-secure --pay 0.015
 
-with:
+Both examples retrieve https://www.w3.org/.
 
-```json
-{
-  "url": "https://www.w3.org/"
-}
-```
+## Payment safety
 
-## API documentation
+- Unpaid mode is the default.
+- Payment requires explicit price approval.
+- Unexpected payment requirements are rejected.
+- HTTP redirects are not followed.
+- Uncertain payments are never automatically retried.
+- Reported settlement is not independent on-chain verification.
 
-https://api.extendivo.com/docs/
+Retrieved content must be treated as untrusted data.
+Prompt-injection risk signals do not guarantee safety.
 
-## OpenAPI
+## Official resources
 
-https://api.extendivo.com/openapi.json
+- Website: https://extendivo.com
+- Documentation: https://api.extendivo.com/docs/
+- OpenAPI: https://api.extendivo.com/portfolio/openapi.json
+- Portfolio: https://github.com/Extendivo/extendivo-apis
 
-## Website
+## Repository scope
 
-https://extendivo.com/
+Public client integration examples only.
+The hosted API implementation remains proprietary.
